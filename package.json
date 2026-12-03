@@ -1,0 +1,49 @@
+{
+  "name": "yandex-music-uncensored-desktop",
+  "version": "0.4.8-desktop.1",
+  "private": false,
+  "description": "Личное настольное окно Яндекс Музыки с адаптацией расширения UnCensored",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "overrides": {
+    "minimatch": "11.0.10",
+    "tar": "8.1.1"
+  },
+  "build": {
+    "appId": "local.yandex.music.uncensored.desktop",
+    "productName": "Yandex Music UnCensored Desktop",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.cjs",
+      "package.json",
+      "extension/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "${productName}-${version}-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-Portable.${ext}"
+    }
+  }
+}
